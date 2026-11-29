@@ -79,7 +79,7 @@ export default function AdviserWebinarPage() {
 
           <div className="lp-form-card" id="register">
             <h2>Save your seat</h2>
-            <p>Tell us a little about you and we’ll send you the webinar details.</p>
+            <p>Tell us a little about you and we’ll send you the webinar details and Zoom link.</p>
             <LeadForm contentName="Adviser webinar" />
           </div>
         </div>
