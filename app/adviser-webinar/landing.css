@@ -16,37 +16,58 @@
   }
 }
 
-/* Brand gold band, matching the Facebook ads that send people here; the white form card lifts off
-   it, with the Insights estate map drawn behind. Text on gold stays ink or dark purple: the site's
-   greys and purple drop below 4.5:1 contrast on it */
-.lp-hero {
+/* The estate map behind the whole page. It sits above the gold hero's background but below every
+   section's content, so it shows on the gold and on the white alike */
+.lp {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: var(--orange);
-  padding: clamp(40px, 6vw, 80px) 0;
 
-  /* Fill the band and fade out towards its foot, rather than the fixed height used under a heading */
-  .estate-bg {
-    height: 100%;
-    mask-image: linear-gradient(#000 50%, transparent);
+  > :not(.lp-bg, .lp-hero),
+  .lp-hero-inner {
+    position: relative;
+    z-index: 1;
   }
+}
 
-  /* Ink reads darker on gold, so the map is drawn lighter; the gold pings would vanish, so they go white */
+.lp-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  /* Each tile keeps the map's 2:1 shape, but never gets so short on a phone that the lots shrink to specks */
   .estate-map {
+    position: static;
+    display: block;
+    height: auto;
+    aspect-ratio: 2;
+    min-height: 560px;
+
+    &:nth-child(even) {
+      transform: scaleY(-1);
+    }
+
+    /* Drawn between the gold and white tunings, and purple pings show on both */
     .b-map-lots {
-      opacity: .1;
+      opacity: .12;
     }
 
     .b-map-edges {
-      opacity: .04;
+      opacity: .045;
     }
 
     .b-ping {
-      fill: var(--paper);
-      stroke: var(--paper);
+      fill: var(--blue);
+      stroke: var(--blue);
     }
   }
+}
+
+/* Brand gold band, matching the Facebook ads that send people here; the white form card lifts off it.
+   Text on gold stays ink or dark purple: the site's greys and purple drop below 4.5:1 contrast on it */
+.lp-hero {
+  background: var(--orange);
+  padding: clamp(40px, 6vw, 80px) 0;
 }
 
 .lp-hero-inner {
@@ -340,6 +361,7 @@
     padding: 28px;
     border: 1px solid #e3e1d9;
     border-radius: 22px;
+    background: var(--paper);
 
     &::before {
       content: counter(cover, decimal-leading-zero);

@@ -37,9 +37,20 @@ const covers = [
   { title: 'Admin & BDM support', body: 'Dedicated admin and BDM support through to settlement.' },
 ]
 
+// Enough map tiles to reach the footer on the longest (phone) layout; extras are clipped
+const MAP_TILES = 10
+
 export default function AdviserWebinarPage() {
   return (
     <main className="concept lp">
+      {/* The estate map runs the full length of the page: tiles stacked down it, every other one
+          mirrored so the roads carry on across each join */}
+      <div className="lp-bg" aria-hidden="true">
+        {Array.from({ length: MAP_TILES }, (_, n) => (
+          <EstateMap key={n} id={`webinar-road-${n}`} className="estate-map" fit="xMaxYMin slice" />
+        ))}
+      </div>
+
       {/* Stripped-down header: the page has one job, so no menu to wander off through */}
       <header className="lp-nav shell">
         <Link className="brand" href="/">
@@ -59,9 +70,6 @@ export default function AdviserWebinarPage() {
       </header>
 
       <section className="lp-hero">
-        <div className="estate-bg" aria-hidden="true">
-          <EstateMap id="webinar-road" className="estate-map" fit="xMaxYMin slice" />
-        </div>
         <div className="lp-hero-inner shell">
           <div className="lp-hero-copy">
             <p className="lp-tagline">Research with clarity. Transact with confidence.</p>
