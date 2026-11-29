@@ -388,6 +388,11 @@
   overflow: hidden;
 }
 
+/* Cloudflare's bot check: no height unless it has to show its checkbox, so don't leave a gap for it */
+.lead-turnstile {
+  margin-top: -16px;
+}
+
 .lead-error {
   margin: 0;
   font-size: 14px;

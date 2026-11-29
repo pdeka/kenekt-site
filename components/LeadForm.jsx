@@ -5,6 +5,25 @@ import { useEffect, useRef, useState } from 'react'
 const ROLES = ['Agent', 'Builder', 'Land Developer', 'Buyer']
 const PRIVACY_URL = 'https://portal.kenekt.com.au/policies/privacy'
 
+// Cloudflare Turnstile bot check; the form works without it until the key is set in Netlify
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+let turnstileScript
+
+function loadTurnstile() {
+  turnstileScript ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    script.async = true
+    script.onload = () => resolve(window.turnstile)
+    script.onerror = () => {
+      turnstileScript = undefined
+      reject(new Error('Turnstile failed to load'))
+    }
+    document.head.appendChild(script)
+  })
+  return turnstileScript
+}
+
 /**
  * Landing page sign-up form. Posts to the lead function (Pipedrive person + Meta Conversions API)
  * and, once saved, fires the browser Pixel's Lead event with the same event id so Meta counts it once.
@@ -15,6 +34,10 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
   const [error, setError] = useState('')
   const trackingRef = useRef({})
   const doneRef = useRef(null)
+  const openedAtRef = useRef(0)
+  const turnstileRef = useRef(null)
+  const widgetRef = useRef(null)
+  const tokenRef = useRef('')
 
   // utm_source, utm_campaign and the ad click id come from the address the ad sent the visitor to
   useEffect(() => {
@@ -24,7 +47,37 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
       utm_campaign: params.get('utm_campaign') || '',
       fbclid: params.get('fbclid') || '',
     }
+    openedAtRef.current = Date.now()
   }, [])
+
+  // Invisible for most visitors: Cloudflare only shows a checkbox when it can't tell on its own
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return
+    let cancelled = false
+    loadTurnstile()
+      .then((turnstile) => {
+        if (cancelled || !turnstileRef.current) return
+        widgetRef.current = turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          appearance: 'interaction-only',
+          callback: (token) => (tokenRef.current = token),
+          'expired-callback': () => (tokenRef.current = ''),
+          'error-callback': () => (tokenRef.current = ''),
+        })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      if (widgetRef.current != null) window.turnstile?.remove(widgetRef.current)
+      widgetRef.current = null
+    }
+  }, [])
+
+  // Each Turnstile token works once, so a failed attempt needs a fresh one
+  function resetTurnstile() {
+    tokenRef.current = ''
+    if (widgetRef.current != null) window.turnstile?.reset(widgetRef.current)
+  }
 
   useEffect(() => {
     if (status === 'done') doneRef.current?.focus()
@@ -36,6 +89,10 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
     const form = new FormData(event.currentTarget)
     if (!role) {
       setError('Please choose which best describes you.')
+      return
+    }
+    if (TURNSTILE_SITE_KEY && !tokenRef.current) {
+      setError('Just a moment while we check your connection, then try again.')
       return
     }
 
@@ -54,6 +111,8 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
           website: form.get('website'),
           event_id: eventId,
           page_url: window.location.href,
+          elapsed_ms: Date.now() - openedAtRef.current,
+          turnstile_token: tokenRef.current,
           ...trackingRef.current,
         }),
       })
@@ -65,6 +124,7 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
     } catch (err) {
       setError(err.message)
       setStatus('idle')
+      resetTurnstile()
     }
   }
 
@@ -109,6 +169,8 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
         Website
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </label>
+
+      {TURNSTILE_SITE_KEY && <div className="lead-turnstile" ref={turnstileRef}></div>}
 
       <p className="lead-error" role="alert">{error}</p>
 
