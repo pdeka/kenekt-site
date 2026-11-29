@@ -45,10 +45,10 @@ export default function AdviserWebinarPage() {
         <Link className="brand" href="/">
           <img src="/assets/logo/kenekt-mark.svg" alt="Kenekt home" width={48} height={48} />
         </Link>
-        <a className="pill pill-dark" href="tel:1300536358">
-          1 300 KENEKT
+        <a className="pill pill-dark" href="https://wa.me/61420984257" target="_blank" rel="noopener">
+          WhatsApp us
           <lord-icon
-            src="https://cdn.lordicon.com/mkpuxlnz.json"
+            src="https://cdn.lordicon.com/lzhauhfx.json"
             trigger="hover"
             state="hover-pinch"
             colors="primary:#4be1ec,secondary:#cb5eee"
