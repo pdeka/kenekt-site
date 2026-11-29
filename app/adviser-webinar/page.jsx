@@ -51,47 +51,62 @@ export default function AdviserWebinarPage() {
         ))}
       </div>
 
-      {/* Stripped-down header: the page has one job, so no menu to wander off through */}
-      <header className="lp-nav shell">
-        <Link className="brand" href="/">
-          <img src="/assets/logo/kenekt-mark.svg" alt="Kenekt home" width={48} height={48} />
-        </Link>
-        <a className="pill pill-dark" href="https://wa.me/61420984257" target="_blank" rel="noopener">
-          WhatsApp us
-          <lord-icon
-            src="https://cdn.lordicon.com/lzhauhfx.json"
-            trigger="hover"
-            state="hover-pinch"
-            colors="primary:#4be1ec,secondary:#cb5eee"
-            stroke="bold"
-            style={{ width: 24, height: 24 }}
-          ></lord-icon>
-        </a>
-      </header>
+      {/* Header and hero share one gold band, so the page opens as a single block of the ad's colour */}
+      <div className="lp-top">
+        {/* Stripped-down header: the page has one job, so no menu to wander off through */}
+        <header className="lp-nav shell">
+          <Link className="brand" href="/">
+            <img src="/assets/logo/kenekt-mark-on-yellow.svg" alt="Kenekt home" width={48} height={48} />
+          </Link>
+          <a className="pill pill-dark" href="https://wa.me/61420984257" target="_blank" rel="noopener">
+            WhatsApp us
+            <lord-icon
+              src="https://cdn.lordicon.com/lzhauhfx.json"
+              trigger="hover"
+              state="hover-pinch"
+              colors="primary:#4be1ec,secondary:#cb5eee"
+              stroke="bold"
+              style={{ width: 24, height: 24 }}
+            ></lord-icon>
+          </a>
+        </header>
 
-      <section className="lp-hero">
-        <div className="lp-hero-inner shell">
-          <div className="lp-hero-copy">
-            <p className="lp-tagline">Research with clarity. Transact with confidence.</p>
-            <p className="lp-eyebrow">Webinar for property advisers, mortgage brokers, buyers agents &amp; project sales partners</p>
-            <h1>Scale your property deals with wholesale &amp; off-market H&amp;L stock</h1>
-            <p className="lp-lead">
-              See how to source verified wholesale and off-market house and land, create branded brochures and move deals forward from one workspace.
-            </p>
-            <ul className="lp-proof">
-              <li><strong>70+</strong> verified suppliers</li>
-              <li><strong>White-labelled</strong> packs for every package</li>
-              <li><strong>Support</strong> through to settlement</li>
-            </ul>
-          </div>
+        <section className="lp-hero">
+          <div className="lp-hero-inner shell">
+            <div className="lp-hero-copy">
+              <p className="lp-badge">Free live webinar</p>
+              <h1>Scale your property deals with wholesale &amp; off-market H&amp;L stock</h1>
+              <p className="lp-lead">
+                See how to source verified wholesale and off-market house and land, create branded brochures and move deals forward from one workspace.
+              </p>
+              <p className="lp-audience">
+                <span>For</span> property advisers, mortgage brokers, buyers agents &amp; project sales partners
+              </p>
+              <dl className="lp-proof">
+                <div>
+                  <dt>70+</dt>
+                  <dd>verified suppliers</dd>
+                </div>
+                <div>
+                  <dt>White-label</dt>
+                  <dd>packs for every package</dd>
+                </div>
+                <div>
+                  <dt>Settlement</dt>
+                  <dd>support all the way through</dd>
+                </div>
+              </dl>
+              <p className="lp-tagline">Research with clarity. Transact with confidence.</p>
+            </div>
 
-          <div className="lp-form-card" id="register">
-            <h2>Save your seat</h2>
-            <p>Tell us a little about you and we’ll send you the webinar details and Zoom link.</p>
-            <LeadForm contentName="Adviser webinar" />
+            <div className="lp-form-card" id="register">
+              <h2>Save your seat</h2>
+              <p>Tell us a little about you and we’ll send you the webinar details and Zoom link.</p>
+              <LeadForm contentName="Adviser webinar" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="lp-covers shell" aria-labelledby="covers-heading">
         <h2 id="covers-heading">A quick preview of what Kenekt offers and the webinar will cover</h2>

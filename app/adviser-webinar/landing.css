@@ -1,5 +1,10 @@
 /* Paid-ads landing pages: one job (register), the form beside the pitch, the ask repeated at the end */
 
+/* Brand gold behind the header and hero, matching the Facebook ads that send people here */
+.lp-top {
+  background: var(--orange);
+}
+
 .lp-nav {
   height: 96px;
   display: flex;
@@ -11,8 +16,13 @@
     padding: 0 20px;
   }
 
+  /* Phones: a slimmer bar, with the logo the same 44px height as the WhatsApp pill */
   @media (max-width: 600px) {
-    height: 80px;
+    height: 68px;
+
+    .brand img {
+      height: 44px;
+    }
   }
 }
 
@@ -22,7 +32,8 @@
   position: relative;
   isolation: isolate;
 
-  > :not(.lp-bg, .lp-hero),
+  > :not(.lp-bg, .lp-top),
+  .lp-nav,
   .lp-hero-inner {
     position: relative;
     z-index: 1;
@@ -63,11 +74,15 @@
   }
 }
 
-/* Brand gold band, matching the Facebook ads that send people here; the white form card lifts off it.
-   Text on gold stays ink or dark purple: the site's greys and purple drop below 4.5:1 contrast on it */
+/* The white form card lifts off the gold. Text on gold stays ink or dark purple: the site's greys and
+   purple drop below 4.5:1 contrast on it */
 .lp-hero {
-  background: var(--orange);
-  padding: clamp(40px, 6vw, 80px) 0;
+  padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 80px);
+
+  /* Phones: the header already gives the top its breathing room */
+  @media (max-width: 600px) {
+    padding: 12px 0 32px;
+  }
 }
 
 .lp-hero-inner {
@@ -79,72 +94,162 @@
   @media (max-width: 960px) {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Phones: pull the form up so its heading shows on the first screen */
+  @media (max-width: 600px) {
+    gap: 28px;
+  }
 }
 
 .lp-hero-copy {
   padding-top: clamp(0px, 2vw, 24px);
 
+  @media (max-width: 600px) {
+    padding-top: 0;
+  }
+
   h1 {
-    font-size: clamp(38px, 4.6vw, 64px);
+    font-size: clamp(40px, 5.2vw, 76px);
     font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -.045em;
-    margin: 16px 0 0;
-    max-width: 720px;
+    line-height: 1;
+    letter-spacing: -.05em;
+    margin: 24px 0 0;
+    max-width: 760px;
+    text-wrap: balance;
     font-variation-settings: 'opsz' 40;
+
+    /* Phones: sized to the screen so it stays on three lines down to 360px */
+    @media (max-width: 600px) {
+      font-size: clamp(32px, 10.2vw, 40px);
+      margin-top: 16px;
+    }
   }
 }
 
-.lp-tagline {
+/* What this is, said once and plainly, before the headline */
+.lp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: 14px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--blue-dark);
-}
 
-.lp-eyebrow {
-  margin: 20px 0 0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .13em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: var(--ink);
-  max-width: 560px;
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5a4e;
+    box-shadow: 0 0 0 3px rgba(255, 90, 78, .25);
+  }
 }
 
 .lp-lead {
   max-width: 560px;
   margin: 24px 0 0;
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 19px;
+  line-height: 1.55;
   color: var(--ink);
   text-wrap: pretty;
 
   @media (max-width: 600px) {
+    margin-top: 16px;
     font-size: 16px;
   }
 }
 
-.lp-proof {
-  list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* Who it's for, in sentence case rather than a long run of capitals */
+.lp-audience {
+  max-width: 560px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--blue-dark);
 
-  li {
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: var(--paper);
-    font-size: 13px;
-    color: #545650;
+  span {
+    font-weight: 600;
   }
 
-  strong {
-    color: var(--ink);
+  @media (max-width: 600px) {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Three figures on a hairline, in place of the chips */
+.lp-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 600px;
+  margin: 36px 0 0;
+  border-top: 1px solid rgba(31, 31, 31, .18);
+
+  > div {
+    padding: 16px 16px 0 0;
+
+    + div {
+      padding-left: 16px;
+      border-left: 1px solid rgba(31, 31, 31, .18);
+    }
+  }
+
+  dt {
+    font-size: clamp(20px, 2vw, 26px);
     font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* Phones: one figure per row, closed top and bottom by the hairline */
+  @media (max-width: 480px) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+    border-bottom: 1px solid rgba(31, 31, 31, .18);
+
+    > div {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+
+      + div {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid rgba(31, 31, 31, .18);
+      }
+    }
+
+    dt {
+      font-size: 18px;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}
+
+.lp-tagline {
+  margin: 32px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-dark);
+
+  @media (max-width: 600px) {
+    margin-top: 16px;
+    font-size: 13px;
   }
 }
 
