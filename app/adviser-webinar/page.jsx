@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import EstateMap from '@/components/EstateMap'
 import Footer from '@/components/Footer'
 import LeadForm from '@/components/LeadForm'
 import { SHARE_IMAGE } from '../site'
@@ -13,13 +14,13 @@ const description =
 export const metadata = {
   title,
   description,
-  alternates: { canonical: '/agent-webinar' },
+  alternates: { canonical: '/adviser-webinar' },
   robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     siteName: 'Kenekt',
     locale: 'en_AU',
-    url: '/agent-webinar',
+    url: '/adviser-webinar',
     title,
     description,
     images: [SHARE_IMAGE],
@@ -36,7 +37,7 @@ const covers = [
   { title: 'Admin & BDM support', body: 'Dedicated admin and BDM support through to settlement.' },
 ]
 
-export default function AgentWebinarPage() {
+export default function AdviserWebinarPage() {
   return (
     <main className="concept lp">
       {/* Stripped-down header: the page has one job, so no menu to wander off through */}
@@ -58,6 +59,9 @@ export default function AgentWebinarPage() {
       </header>
 
       <section className="lp-hero">
+        <div className="estate-bg" aria-hidden="true">
+          <EstateMap id="webinar-road" className="estate-map" fit="xMaxYMin slice" />
+        </div>
         <div className="lp-hero-inner shell">
           <div className="lp-hero-copy">
             <p className="lp-tagline">Research with clarity. Transact with confidence.</p>
@@ -76,7 +80,7 @@ export default function AgentWebinarPage() {
           <div className="lp-form-card" id="register">
             <h2>Save your seat</h2>
             <p>Tell us a little about you and we’ll send you the webinar details.</p>
-            <LeadForm contentName="Agent webinar" />
+            <LeadForm contentName="Adviser webinar" />
           </div>
         </div>
       </section>

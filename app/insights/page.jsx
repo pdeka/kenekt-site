@@ -38,8 +38,8 @@ export default function InsightsIndex() {
 
   return (
     <main className="concept insights">
-      <div className="insights-bg" aria-hidden="true">
-        <EstateMap id="insights-road" className="insights-map" fit="xMaxYMin slice" />
+      <div className="estate-bg" aria-hidden="true">
+        <EstateMap id="insights-road" className="estate-map" fit="xMaxYMin slice" />
       </div>
       <InsightsNav />
 

@@ -80,8 +80,8 @@ export default async function InsightsPost({ params }) {
   return (
     <main className="concept insights">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
-      <div className="insights-bg" aria-hidden="true">
-        <EstateMap id="insights-road" className="insights-map" fit="xMaxYMin slice" />
+      <div className="estate-bg" aria-hidden="true">
+        <EstateMap id="insights-road" className="estate-map" fit="xMaxYMin slice" />
       </div>
       <InsightsNav />
 
