@@ -47,3 +47,13 @@ Neither provider is wrong. They are measuring different things. The preferred ap
 Bellmere is an established growth corridor market with strong current demand indicators and real infrastructure exposure, balanced by moderate yield and substantial future supply. It suits investors prioritising detached family housing and medium-to-long-term growth over headline yield, who have the cash flow buffer to hold.
 
 It does not suit anyone buying the suburb thesis alone. HtAG puts Bellmere in IRSAD decile 2, which implies more sensitivity to household financial stress. Flood, bushfire, overland flow, block utility and parking all sit at the address level, and competing supply needs to be checked street by street.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
