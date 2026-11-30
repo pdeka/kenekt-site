@@ -30,3 +30,13 @@ And the infrastructure is real. The Selfs Point sewer upgrade alone unlocks capa
 The takeaway we keep coming back to is that Hobart in 2026 is a yield-and-scarcity story, not a hype story. The fundamentals are strong. The catalysts carry timing risk. The investors who do well here will be the ones who can tell the difference.
 
 We have written the whole thing up, with every figure attributed to realestate.com.au, Domain, Cotality and the relevant government sources, so you can see exactly where each number comes from.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
