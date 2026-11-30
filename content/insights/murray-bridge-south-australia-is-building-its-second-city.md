@@ -55,3 +55,13 @@ Most regional growth stories ask you to bet on momentum. Murray Bridge asks you 
 The signals worth watching from here are straightforward. The first major land release at Gifford Hill, which converts the vision into real supply. Annual building completions against the plan's requirement to triple output. And the rollout of the metro bus service, which cements the commuter thesis. For investors weighing regional exposure, Murray Bridge is rare: a market with strong current fundamentals and a structural, government-backed reason for those fundamentals to persist.
 
 ​Read the full analysis. We have pulled the complete picture together, including the planning instruments, the full infrastructure pipeline, rental and yield data, demographic drivers, and source detail, into the Murray Bridge Residential Property Investment Analysis 2026.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
