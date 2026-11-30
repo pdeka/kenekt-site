@@ -21,6 +21,17 @@ export default function HomePage() {
             <a href="#signal-story" data-audience="advisers" aria-current="page">For advisers</a>
             <Link href="/builders" data-audience="builders">For builders</Link>
           </div>
+          <Link href="/land-developers">
+            Land
+            <lord-icon
+              src="https://cdn.lordicon.com/bfhlnrch.json"
+              trigger="hover"
+              state="hover-pinch"
+              colors="primary:#4be1ec,secondary:#cb5eee"
+              stroke="bold"
+              style={{ width: 24, height: 24 }}
+            ></lord-icon>
+          </Link>
           <Link href="/insights">
             Insights
             <lord-icon
