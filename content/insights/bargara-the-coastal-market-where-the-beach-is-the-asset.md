@@ -43,4 +43,4 @@ Bargara is best read as an income-first coastal market. The upside comes less fr
 
 **Disclaimer**
 
-This article reflects my personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
