@@ -1,10 +1,10 @@
 # Adviser webinar landing page: setup notes
 
-Copied from the Claude doc "Agent webinar landing page: setup notes" (https://claude.ai/artifact/LZeDwwY4zjG6W1sgLmLEzu), Nov 29, 2026.
+Copied from the Claude doc "Agent webinar landing page: setup notes" (https://claude.ai/artifact/LZeDwwY4zjG6W1sgLmLEzu), Nov 30, 2026.
 
 ## Overview
 
-A Facebook-ads landing page at `/adviser-webinar` registers people for the Kenekt webinar. Each sign-up becomes a Pipedrive **person** (or updates the person already there with that email) and a Meta Conversions API `Lead` event. It is built but not live: the code is committed and pushed on the `clickfunnel-landing-pages` branch of the kenekt-site repo (latest commit d2be39b).
+A Facebook-ads landing page at `/adviser-webinar` registers people for the Kenekt webinar. Each sign-up becomes a Pipedrive **person** (or updates the person already there with that email) and a Meta Conversions API `Lead` event. It is built but not live: the code is committed and pushed on the `clickfunnel-landing-pages` branch of the kenekt-site repo (latest commit ed6c169).
 
 - **Content** comes from the "Agent landing page" PDF. The layout borrows the structure of the KingKong strategy-session page (form as the focus, ask repeated at the end) in Kenekt's own design.
 - **Tested** with stand-in Pipedrive, Meta and Cloudflare servers (10 groups of checks pass) and by submitting the form in Chrome, including with Cloudflare's Turnstile test key. Not yet run against the real Pipedrive, Meta or Cloudflare accounts.
@@ -23,9 +23,23 @@ The estate road map from the Insights pages runs behind the whole page, from hea
 
 The page is `noindex` and left out of the sitemap, as is usual for ad landing pages.
 
+## The thank-you page
+
+After a successful sign-up the form sends the visitor to `/adviser-webinar-thank-you`. Its content comes from the ClickFunnels thank-you page, with the same gold header, WhatsApp button and estate map as the landing page.
+
+1. **Hero:** a "You're registered" badge, "Thank you for registering!" and the one thing to do first: "Review the brochure before the event", with a button that opens the agent brochure (adviser-brochure.kenekt.app) in a new tab.
+2. **Tips:** "Here are a few tips to help you prepare for the Kenekt Discovery webinar": watch from a laptop or desktop, and block out 45 minutes.
+3. **Free report:** "Is waiting costing you?" with four points and a button to download the cost-of-waiting report.
+4. **Platform:** "The best sourcing tool for new property" with a "Learn more" button to the Kenekt home page.
+5. **Footer:** the standard site footer.
+
+The ClickFunnels page's "Platform Experts" box was left out on purpose.
+
+Bots and search engines are kept away from it three ways: a `noindex, nofollow` robots tag in the page, an `X-Robots-Tag` header set in `netlify.toml`, and leaving it out of the sitemap. It is not listed in `robots.txt`, because a blocked page can't be crawled to see its noindex and could still be listed from links.
+
 ## What happens on submit
 
-One submission creates (or updates) a Pipedrive person, then sends Meta a `Lead` event from both the browser and the server, matched by a shared event ID so it counts once.
+One submission creates (or updates) a Pipedrive person, then sends Meta a `Lead` event from both the browser and the server, matched by a shared event ID so it counts once. The visitor is then taken to the thank-you page.
 
 ```
 Form ──POST──▶ /.netlify/functions/lead ──▶ bot checks + Turnstile ──▶ Pipedrive (search by email → create or update)
@@ -74,11 +88,15 @@ The exact property names in Pipedrive's field list could not be confirmed from i
 - **Hero wording:** the "Free live webinar" badge assumes the webinar is free and live; confirm before the ads run. A date and time in the badge would help sign-ups most.
 - **1300 number:** the error shown when Pipedrive fails still says "call 1300 536 358", and the shared site footer keeps its 1 300 KENEKT button.
 - **Rate limit:** a per-IP limit on the function (for example 5 a minute) isn't added. Netlify offers one, depending on the plan.
+- **Thank-you page images:** the brochure picture and platform screenshot from the ClickFunnels page aren't on the new page yet. They need the image files, or permission to download them from ClickFunnels.
 
 | File | What it holds |
 | --- | --- |
 | `app/adviser-webinar/page.jsx`, `landing.css` | The page and its styles |
-| `components/LeadForm.jsx` | The form, UTM capture, fill timing, Turnstile widget and browser Pixel event |
+| `app/adviser-webinar/LandingChrome.jsx` | Header and estate-map background shared by both pages |
+| `app/adviser-webinar-thank-you/page.jsx` | The thank-you page, with its noindex robots tag |
+| `netlify.toml` | The X-Robots-Tag header for the thank-you page |
+| `components/LeadForm.jsx` | The form, UTM capture, fill timing, Turnstile widget, browser Pixel event and the move to the thank-you page |
 | `lib/lead.js` | Validation, Pipedrive create and update bodies, Meta event, hashing |
 | `netlify/functions/lead.mjs` | The server function: bot checks, Turnstile, Pipedrive search/create/update, Meta |
 | `scripts/check-pipedrive-fields.mjs` | Pre-launch check of labels and fields |
