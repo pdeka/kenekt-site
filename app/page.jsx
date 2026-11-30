@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import SenjaWidget from '@/components/SenjaWidget'
-import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
+import MobileMenu from '@/components/MobileMenu'
 
 // The old site's /home 301s here, so / is the canonical home page
-export const metadata: Metadata = {
+/** @type {import('next').Metadata} */
+export const metadata = {
   alternates: { canonical: '/' },
 }
 
@@ -20,7 +21,7 @@ export default function HomePage() {
             <a href="#signal-story" data-audience="advisers" aria-current="page">For advisers</a>
             <Link href="/builders" data-audience="builders">For builders</Link>
           </div>
-          <a href="https://insights.kenekt.app/">
+          <Link href="/insights">
             Insights
             <lord-icon
               src="https://cdn.lordicon.com/ibfxqfzr.json"
@@ -30,7 +31,7 @@ export default function HomePage() {
               stroke="bold"
               style={{ width: 24, height: 24 }}
             ></lord-icon>
-          </a>
+          </Link>
           <a href="https://help.kenekt.app/">
             Guides
             <lord-icon
@@ -43,6 +44,7 @@ export default function HomePage() {
             ></lord-icon>
           </a>
         </nav>
+        <MobileMenu />
         <div className="nav-actions">
           <a href="https://portal.kenekt.com.au">Log in
           <lord-icon
@@ -469,7 +471,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <figure className="photo-divider" style={{ '--photo-y': '68%' } as React.CSSProperties}>
+      <figure className="photo-divider" style={{ '--photo-y': '68%' }}>
         <img
           src="/assets/photos/estate-aerial-1280.webp"
           srcSet="/assets/photos/estate-aerial-1280.webp 1280w, /assets/photos/estate-aerial-2400.webp 2400w"

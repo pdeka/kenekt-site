@@ -1,5 +1,5 @@
-/** Road map of a house & land estate with pinging lots; drawn behind the builders and land developer heroes and the Insights pages. */
-export default function EstateMap({ id, className, fit }: { id: string; className: string; fit: string }) {
+/** Road map of a house & land estate with pinging lots; used behind the builders hero and the Insights pages. */
+export default function EstateMap({ id, className, fit }) {
   const roads = [1, 2, 3, 4].map((n) => `${id}-${n}`)
   return (
     <svg className={className} viewBox="0 0 1400 700" preserveAspectRatio={fit} aria-hidden="true">

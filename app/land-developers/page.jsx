@@ -53,7 +53,7 @@ const lots = [
 ]
 
 /** Plan view of a lot on its street, drawn to its frontage and depth */
-function LotPlan({ frontage, depth }: { frontage: number; depth: number }) {
+function LotPlan({ frontage, depth }) {
   const w = frontage * 6
   const h = depth * 3
   const x = (200 - w) / 2

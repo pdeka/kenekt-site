@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import { SHARE_IMAGE } from '../site'
 import '../builders/builders.css'
 import './land.css'
@@ -8,7 +7,8 @@ const title = 'Kenekt for land developers | Sell lots through wholesale builders
 const description =
   'Sell land off-market through 70+ wholesale builders with ready-to-build capacity and 600+ qualified buyer’s agents. From boutique releases to 100+ lot estates.'
 
-export const metadata: Metadata = {
+/** @type {import('next').Metadata} */
+export const metadata = {
   title,
   description,
   alternates: { canonical: '/land-developers' },
@@ -30,6 +30,6 @@ export const metadata: Metadata = {
   },
 }
 
-export default function LandDevelopersLayout({ children }: { children: React.ReactNode }) {
+export default function LandDevelopersLayout({ children }) {
   return children
 }

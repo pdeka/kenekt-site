@@ -15,7 +15,7 @@ const bandPings = [
 ]
 
 /** Wide estate road-map band used as a section divider. `id` must be unique on the page. */
-export default function MapBand({ id = 'band-road' }: { id?: string }) {
+export default function MapBand({ id = 'band-road' }) {
   const roads = bandRoads.map((_, i) => `${id}-${i}`)
   return (
     <svg className="b-map" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
