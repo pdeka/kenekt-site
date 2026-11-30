@@ -1,5 +1,29 @@
 /* Kenekt for land developers: reuses the builders hero, workspace card and plan styles, plus the sections below */
 
+/* Hero intro: full white and a touch larger than the builders hero, so it reads as the pitch rather than a caption */
+.concept-land .b-hero-copy > p {
+  max-width: 560px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #fff;
+  text-wrap: pretty;
+
+  @media (max-width: 600px) {
+    font-size: 17px;
+  }
+}
+
+/* Marker-style highlight behind the competitive edge heading; clone keeps the padding on every wrapped line */
+.concept-land .concept-note h2 mark {
+  padding: 0 .18em;
+  border-radius: 6px;
+  background: var(--orange);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Lot plan in place of the house scene in each workspace row */
 .lot-media { --sky: #f1eee6; }
 

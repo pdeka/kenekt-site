@@ -60,6 +60,10 @@ export default function MobileMenu() {
       </button>
 
       <nav className="mobile-menu-panel" id={panelId} aria-label="Menu" inert={!open}>
+        <Link href="/land-developers" onClick={close} aria-current={pathname.startsWith('/land-developers') ? 'page' : undefined}>
+          Land
+          <lord-icon src="https://cdn.lordicon.com/bfhlnrch.json" trigger="hover" state="hover-pinch" colors={ICON_COLORS} stroke="bold" style={{ width: 24, height: 24 }}></lord-icon>
+        </Link>
         <Link href="/insights" onClick={close} aria-current={pathname.startsWith('/insights') ? 'page' : undefined}>
           Insights
           <lord-icon src="https://cdn.lordicon.com/ibfxqfzr.json" trigger="hover" state="hover-pinch" colors={ICON_COLORS} stroke="bold" style={{ width: 24, height: 24 }}></lord-icon>

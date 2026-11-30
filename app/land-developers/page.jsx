@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import IconSprite from '@/components/IconSprite'
 import Footer from '@/components/Footer'
+import MobileMenu from '@/components/MobileMenu'
 import EstateMap from '@/components/EstateMap'
 import MapBand from '@/components/MapBand'
 
-const ENQUIRY = 'mailto:cameron@kenekt.com.au?subject=Land%20sales%20enquiry'
-const PHONE = 'tel:0406588064'
+const ENQUIRY = 'mailto:land@kenekt.com.au?subject=Land%20sales%20enquiry'
 
 const lots = [
   {
@@ -129,7 +129,7 @@ const market = [
 ]
 
 const team = [
-  { name: 'Cameron Brown', role: 'Business Development', email: 'cameron@kenekt.com.au', initials: 'CB' },
+  { name: 'Cameron Brown', role: 'Business Development', email: 'land@kenekt.com.au', initials: 'CB' },
   { name: 'Prabin Deka', role: 'Operations', email: 'prabin@kenekt.com.au', initials: 'PD' },
   { name: 'Martin Ruckert', role: 'Technology', email: 'martin@kenekt.com.au', initials: 'MR' },
 ]
@@ -149,7 +149,18 @@ export default function LandDevelopersPage() {
               <Link href="/" data-audience="advisers">For advisers</Link>
               <Link href="/builders" data-audience="builders">For builders</Link>
             </div>
-            <Link href="https://insights.kenekt.app">
+            <Link href="/land-developers" aria-current="page">
+              Land
+              <lord-icon
+                src="https://cdn.lordicon.com/bfhlnrch.json"
+                trigger="hover"
+                state="hover-pinch"
+                colors="primary:#4be1ec,secondary:#cb5eee"
+                stroke="bold"
+                style={{ width: 24, height: 24 }}
+              ></lord-icon>
+            </Link>
+            <Link href="/insights">
               Insights
               <lord-icon
                 src="https://cdn.lordicon.com/ibfxqfzr.json"
@@ -172,17 +183,8 @@ export default function LandDevelopersPage() {
               ></lord-icon>
             </a>
           </nav>
+          <MobileMenu />
           <div className="nav-actions">
-            <a href={PHONE}>0406 588 064
-            <lord-icon
-              src="https://cdn.lordicon.com/mkpuxlnz.json"
-              trigger="hover"
-              state="hover-pinch"
-              colors="primary:#4be1ec,secondary:#cb5eee"
-              stroke="bold"
-              style={{ width: 24, height: 24 }}
-            ></lord-icon>
-            </a>
             <a className="pill pill-dark" href={ENQUIRY}>
               List your land
               <lord-icon
@@ -210,7 +212,7 @@ export default function LandDevelopersPage() {
                   Scale land sales through <em>wholesale distribution</em><span className="hang-stop">.</span>
                 </h1>
                 <p>
-                  Sell lots off-market to builders with ready-to-build capacity, from boutique releases to estates of 100+ lots, often before titles are issued.
+                  Lot sales built around your project. From boutique releases to estates of 100+ lots, our experienced team sells your land stock quickly and with precision.
                 </p>
                 <div className="hero-actions">
                   <a className="pill pill-lime" href={ENQUIRY}>
@@ -484,7 +486,7 @@ export default function LandDevelopersPage() {
         <section className="concept-note shell">
           <div>
             <span>QLD, NSW, VIC, ACT, TAS, SA &amp; WA</span>
-            <h2>Your competitive edge: wholesale builder distribution.</h2>
+            <h2><mark>Your competitive edge: wholesale builder distribution.</mark></h2>
           </div>
           <p>
             Kenekt is Australia’s house &amp; land marketplace. As of September 2026 we aggregate stock from over 70 wholesale builders,
@@ -642,32 +644,12 @@ export default function LandDevelopersPage() {
         </section>
 
         <section className="plans shell land-team">
-          <div className="plans-head">
-            <span>Meet the team</span>
-            <h2>The people behind your lot sales.</h2>
-            <p>
-              Our team is always on hand to answer questions, share market insights and keep your partnership with Kenekt running smoothly.
-            </p>
-          </div>
-
-          <ul className="land-team-grid">
-            {team.map((person) => (
-              <li key={person.email}>
-                <span className="land-avatar" aria-hidden="true">{person.initials}</span>
-                <div>
-                  <strong>{person.name}</strong>
-                  <small>{person.role}</small>
-                  <a href={`mailto:${person.email}`}>{person.email}</a>
-                </div>
-              </li>
-            ))}
-          </ul>
 
           <div className="plans-notes land-contact">
             <div className="plans-note">
               <h3>Connect with us</h3>
               <p>
-                Call <a href={PHONE}>0406 588 064</a> or email <a href={ENQUIRY}>cameron@kenekt.com.au</a>.
+                Email <a href={ENQUIRY}>land@kenekt.com.au</a>.
                 We’re at U 20/1 Maitland Pl, Norwest NSW 2153.
               </p>
             </div>
