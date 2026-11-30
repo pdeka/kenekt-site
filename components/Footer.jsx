@@ -77,6 +77,7 @@ export default function Footer() {
         <span>Product</span>
         <a href="https://portal.kenekt.com.au" target="_blank" rel="noopener">Portal</a>
         <a href="https://app.kenekt.com.au" target="_blank" rel="noopener">Stock Management</a>
+        <Link href="/land-developers">Land Developers</Link>
       </nav>
 
       <nav className="site-footer-col" aria-label="Resources">
