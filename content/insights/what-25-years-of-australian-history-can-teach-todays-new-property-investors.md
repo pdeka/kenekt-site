@@ -106,3 +106,13 @@ Waiting for confidence has rarely made the building cheaper, and over time land 
 * Have I checked the builder: their license, finances and insurance?
 
 **Read the full report:** The full report covers 25 years of build price and land data, package models, investor scenarios, off the plan examples, historical case studies and a two page summary, with every figure sourced and labelled as evidence, model or scenario.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
