@@ -70,37 +70,6 @@ function LotPlan({ frontage, depth }) {
   )
 }
 
-const steps = [
-  {
-    title: 'Project confirmation',
-    text: 'We confirm development details, lot pricing, sales strategy (allocation, put & call options) and commission.',
-  },
-  {
-    title: 'Listing agreement',
-    text: 'The state’s agency agreement is signed (Form 6 in QLD, Agency Authority in VIC, Authority to Act in WA), as an exclusive or open listing.',
-  },
-  {
-    title: 'Network promotion',
-    text: 'Your lots are positioned to Kenekt’s curated builder network. All communication between parties is managed by Kenekt.',
-  },
-  {
-    title: 'Expression of interest',
-    text: 'Once a builder buyer is secured, the EOI, buyer identification and initial deposit go to your nominated contact. AML checks are completed at EOI.',
-  },
-  {
-    title: 'Contract delivery',
-    text: 'Your legal team issues contracts to the buyer, with a copy emailed to Kenekt.',
-  },
-  {
-    title: 'Contract execution',
-    text: 'Kenekt works with every party to progress contract execution, finance approval and settlement readiness.',
-  },
-  {
-    title: 'Settlement & invoicing',
-    text: 'Kenekt invoices before settlement, and only for each lot successfully sold.',
-  },
-]
-
 const market = [
   {
     stat: '−56,000',
@@ -225,9 +194,6 @@ export default function LandDevelopersPage() {
                         stroke="bold"
                         style={{ width: 24, height: 24 }}
                     ></lord-icon>
-                  </a>
-                  <a className="text-link" href="#land-process">
-                    How it works <span>7 steps</span>
                   </a>
                 </div>
               </div>
@@ -463,7 +429,7 @@ export default function LandDevelopersPage() {
               <span>01</span>
               <h3>Reach builders with capacity</h3>
               <p>
-                Your lots go to 70+ wholesale builders with ready-to-build capacity and buyer pipelines, who package them as house &amp; land.
+                Your lots reach a curated network of wholesale builders with ready-to-build capacity and active buyer pipelines, who package them as house &amp; land.
               </p>
             </article>
             <article>
@@ -571,41 +537,6 @@ export default function LandDevelopersPage() {
         <div className="b-map-divider">
           <MapBand id="land-band" />
         </div>
-
-        <section className="plans shell land-process" id="land-process">
-          <div className="plans-head">
-            <span>How it works</span>
-            <h2>The Kenekt land sales process, step by step.</h2>
-            <p>
-              From the first conversation to settlement, Kenekt manages your lots through the builder network and keeps every party moving.
-            </p>
-          </div>
-
-          <ol className="land-steps">
-            {steps.map((step, i) => (
-              <li key={step.title}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-            <li className="land-steps-cta">
-              <h3>Ready to release your next stage?</h3>
-              <p>Tell us about your development and we’ll put together a sales strategy.</p>
-              <a className="pill pill-lime" href={ENQUIRY}>
-                Start the conversation
-                <lord-icon
-                  src="https://cdn.lordicon.com/fimgbbfr.json"
-                  trigger="hover"
-                  state="hover-pinch"
-                  colors="primary:#4be1ec,secondary:#cb5eee"
-                  stroke="bold"
-                  style={{ width: 24, height: 24 }}
-                ></lord-icon>
-              </a>
-            </li>
-          </ol>
-        </section>
 
         <section className="land-market">
           <div className="shell">

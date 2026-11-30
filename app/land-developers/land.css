@@ -89,103 +89,9 @@
 
 .land-builders + .plans-shared { margin-top: clamp(18px, 2.4vw, 28px); }
 
-/* Seven-step process, with the call to action filling the eighth cell */
-.land-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 22px);
-  margin: clamp(40px, 6vw, 56px) 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    flex-direction: column;
-    min-height: 240px;
-    padding: clamp(22px, 2.4vw, 28px);
-    border: 1px solid #e3e1d9;
-    border-radius: 20px;
-    background: var(--paper);
-    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        border-color: #cfccc1;
-        box-shadow: 0 20px 40px -24px rgba(20, 23, 35, .18);
-        transform: translateY(-2px);
-      }
-    }
-
-    @media (max-width: 560px) {
-      min-height: 0;
-    }
-  }
-
-  li > span {
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #f1ecfb;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  h3 {
-    margin: 28px 0 10px;
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -.02em;
-    line-height: 1.25;
-  }
-
-  p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #545650;
-  }
-
-  @media (max-width: 1080px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 760px;
-  }
-
-  @media (max-width: 560px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.land-steps .land-steps-cta {
-  border-color: transparent;
-  color: #fff;
-  background: radial-gradient(90% 120% at 100% 0%, rgba(107, 67, 200, .8), transparent 62%), #1a1230;
-
-  h3 {
-    margin-top: 0;
-  }
-
-  p {
-    margin-bottom: 24px;
-    color: rgba(255, 255, 255, .72);
-  }
-
-  .pill {
-    align-self: flex-start;
-    margin-top: auto;
-    white-space: normal;
-    text-align: center;
-  }
-}
-
-/* Market signals on a full-width band */
+/* Market signals: white, and flush against the map divider above so its bottom fade runs straight into the page */
 .land-market {
-  margin-top: clamp(32px, 4vw, 48px);
   padding: clamp(56px, 7vw, 88px) 0;
-  background: #f4f2ec;
 }
 
 .land-market-grid {
@@ -198,6 +104,7 @@
 
   li {
     padding: clamp(22px, 2.4vw, 28px);
+    border: 1px solid #e3e1d9;
     border-radius: 20px;
     background: var(--paper);
   }
