@@ -4,8 +4,51 @@ import Footer from '@/components/Footer'
 import MobileMenu from '@/components/MobileMenu'
 import EstateMap from '@/components/EstateMap'
 import MapBand from '@/components/MapBand'
+import { SITE_URL } from '../site'
 
 const ENQUIRY = 'mailto:land@kenekt.com.au?subject=Land%20sales%20enquiry'
+
+// Schema.org WebPage, Service and breadcrumb, so search engines and AI answers can tell what Kenekt offers land developers.
+// The Organization and WebSite nodes come from the root layout.
+const pageUrl = `${SITE_URL}/land-developers`
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Kenekt for land developers',
+      description:
+        'Sell lots off-market through a network of wholesale builders with ready-to-build capacity, from boutique releases to estates of 100+ lots.',
+      inLanguage: 'en-AU',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${pageUrl}#service` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Wholesale lot sales for land developers',
+      serviceType: 'Land lot sales and wholesale builder distribution',
+      description:
+        'Kenekt positions development-ready lots to wholesale builders who package them as house & land, manages every builder and agent conversation, delivers each EOI with buyer ID, deposit and AML checks, and invoices only for lots that sell.',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Australia' },
+      audience: { '@type': 'BusinessAudience', audienceType: 'Land developers' },
+      url: pageUrl,
+      email: 'land@kenekt.com.au',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Kenekt', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Land developers', item: pageUrl },
+      ],
+    },
+  ],
+}
 
 const lots = [
   {
@@ -106,6 +149,7 @@ const team = [
 export default function LandDevelopersPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <IconSprite />
 
       <main className="concept concept-land">
@@ -581,7 +625,7 @@ export default function LandDevelopersPage() {
               <h3>Connect with us</h3>
               <p>
                 Email <a href={ENQUIRY}>land@kenekt.com.au</a>.
-                We’re at U 20/1 Maitland Pl, Norwest NSW 2153.
+                We’re at 20/1 Maitland Place, Norwest NSW 2153.
               </p>
             </div>
             <div className="plans-note">

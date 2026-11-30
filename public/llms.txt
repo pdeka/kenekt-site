@@ -26,8 +26,16 @@ Key facts:
 - [Kenekt for builders](https://www.kenekt.app/builders): How builders sell wholesale house & land through Kenekt.
 - Option A, Marketplace Channel: no setup cost and no software fees. Kenekt connects to the builder's existing systems (portal, API such as Salesforce, or file supply) and presents stock to its adviser network.
 - Option B, Wholesale Partner: paid from commission, no setup or monthly fee. Kenekt recruits and qualifies agents on the builder's branded portal and delivers signed EOIs with a holding deposit; the builder's team joins at contract.
-- Option C, Platform + Admin: $1,500 one-time setup, $999 per deal from a portal enquiry, $999 monthly minimum, $3,000 monthly cap (all including GST). The builder runs sales; Kenekt keeps stock accurate.
+- Option C, Platform + Admin: $1,500 one-time setup, $999 per deal from a portal enquiry, no monthly minimum, $3,000 monthly cap (all including GST). The builder runs sales; Kenekt keeps stock accurate.
 - [Builder brochure](https://builder-brochure.kenekt.app/): Kenekt for builders and land suppliers.
+
+## For land developers
+
+- [Kenekt for land developers](https://www.kenekt.app/land-developers): How developers sell lots off-market through Kenekt's wholesale builder network, from boutique releases to estates of 100+ lots, in QLD, NSW, VIC, ACT, TAS, SA and WA.
+- Kenekt positions development-ready lots to wholesale builders with ready-to-build capacity and buyer pipelines, who package them as house & land. Lots also reach 600+ qualified buyer's agents and the builders' own referral networks.
+- Kenekt manages every conversation with builders and agents, and delivers each Expression of Interest (EOI) with buyer ID, a deposit and AML checks complete. Lots can sell before titles are issued.
+- Kenekt invoices only for lots that sell. There are no retail campaigns, display homes or open days for the developer to run.
+- Land sales enquiries: land@kenekt.com.au.
 
 ## Knowledge base
 
