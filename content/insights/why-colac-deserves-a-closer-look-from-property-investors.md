@@ -32,3 +32,13 @@ Its new Greenfield manufacturing facility began production in late 2025 and offi
 At the project’s commencement, Bulla projected a workforce of approximately 900 employees across its Colac operations once the facility was completed. That number should be treated as a project forecast rather than a verified current headcount, but the investment remains significant. It demonstrates that a major employer has committed fresh capital to Colac rather than consolidating its operations elsewhere.
 
 ​Property figures are indicative, vary between data providers and reporting periods, and should not replace independent financial, legal, valuation or property advice.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
