@@ -526,3 +526,202 @@
     }
   }
 }
+
+/* Thank-you page */
+.ty-hero h1 {
+  font-size: clamp(36px, 5.2vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.05em;
+  margin: 24px 0 0;
+  text-wrap: balance;
+  font-variation-settings: 'opsz' 40;
+
+  @media (max-width: 600px) {
+    margin-top: 16px;
+  }
+}
+
+/* A green tick in place of the landing page's "live" dot */
+.ty-badge::before {
+  background: #3ccf7a;
+  box-shadow: 0 0 0 3px rgba(60, 207, 122, .25);
+}
+
+/* Tips, after the hero: numbered cards like the landing page's webinar preview */
+.ty-prepare {
+  padding-top: clamp(56px, 7vw, 96px);
+
+  > h2 {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+}
+
+.ty-tips {
+  list-style: none;
+  counter-reset: tip;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    counter-increment: tip;
+    padding: 28px;
+    border: 1px solid #e3e1d9;
+    border-radius: 22px;
+    background: var(--paper);
+
+    &::before {
+      content: counter(tip, decimal-leading-zero);
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+  }
+
+  h3 {
+    margin: 16px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+
+  p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #545650;
+  }
+}
+
+/* The brochure, in the gold hero under the thank-you. Text on gold stays ink for contrast */
+.ty-brochure {
+  margin-top: clamp(28px, 4vw, 48px);
+
+  h2 {
+    max-width: 640px;
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+
+  p {
+    max-width: 620px;
+    margin: 12px 0 24px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+
+    @media (max-width: 600px) {
+      font-size: 16px;
+    }
+  }
+}
+
+/* The free report: the dark closing panel, carrying the offer */
+.ty-report {
+  gap: 0;
+
+  h2 {
+    margin-top: 12px;
+  }
+
+  > .pill {
+    margin-top: 32px;
+  }
+}
+
+.ty-kicker {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ty-report-sub {
+  max-width: 560px;
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .78);
+}
+
+.ty-report-list {
+  margin-top: 28px;
+  text-align: left;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  ul {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .86);
+
+    &::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+  }
+}
+
+.ty-trust {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .6);
+}
+
+.ty-tool {
+  margin-bottom: clamp(64px, 8vw, 112px);
+
+  h2 {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  p {
+    max-width: 720px;
+    margin: 16px 0 28px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #545650;
+  }
+}

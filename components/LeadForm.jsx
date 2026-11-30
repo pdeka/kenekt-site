@@ -27,8 +27,9 @@ function loadTurnstile() {
 /**
  * Landing page sign-up form. Posts to the lead function (Pipedrive person + Meta Conversions API)
  * and, once saved, fires the browser Pixel's Lead event with the same event id so Meta counts it once.
+ * With thankYouUrl, the visitor then goes on to that page; without it, the form shows a confirmation.
  */
-export default function LeadForm({ submitLabel = 'Register for the webinar', contentName }) {
+export default function LeadForm({ submitLabel = 'Register for the webinar', contentName, thankYouUrl }) {
   const [role, setRole] = useState('')
   const [status, setStatus] = useState('idle') // idle | sending | done
   const [error, setError] = useState('')
@@ -121,6 +122,8 @@ export default function LeadForm({ submitLabel = 'Register for the webinar', con
 
       window.fbq?.('track', 'Lead', { content_name: contentName, lead_type: role }, { eventID: eventId })
       setStatus('done')
+      // A moment for the Pixel's request to leave before the page changes; the server event is already sent
+      if (thankYouUrl) setTimeout(() => window.location.assign(thankYouUrl), 400)
     } catch (err) {
       setError(err.message)
       setStatus('idle')
