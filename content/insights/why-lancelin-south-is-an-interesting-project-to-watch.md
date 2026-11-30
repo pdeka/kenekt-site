@@ -69,3 +69,13 @@ Perth has experienced strong growth over the last few years, and affordability i
 I think it is a project worth watching. Not because it is a guaranteed investment outcome. No property project is. But the combination of scale, coastal lifestyle, proximity to Perth, and staged community development makes it different from a standard regional land release.
 
 For agents and property advisers, it is a type of project worth understanding thoroughly before deciding whether it may suit a particular client.
+
+## Disclaimer
+
+This article reflects our personal views and observations on the Australian property and housing market at the time of writing. It is intended as general information only and should not be considered financial, legal, taxation, or investment advice.
+
+Everyone’s situation is different, so before making any financial or investment decisions, I would strongly encourage you to speak with a qualified professional who understands your personal circumstances.
+
+Any commentary, forecasts, examples, or market opinions shared are based on publicly available information, industry experience, and personal interpretation. Markets can change quickly, and no outcome or investment performance can ever be guaranteed.
+
+Please use your own judgment and seek independent advice when assessing any opportunity discussed in this article.
