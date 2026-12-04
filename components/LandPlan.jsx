@@ -1,19 +1,16 @@
-/** Top-down subdivision plan of a land release: lot blocks between streets, available lots in orange, open space and a creek; used behind the land developers hero and, `wide`, across the map divider. */
+/** Top-down subdivision plan of a land release: lot blocks between streets, available lots in orange, open space and a creek; used behind the land developers hero. */
 const LOT_W = 38
 const LOT_H = 19
 const ROAD = 26
 const PITCH = LOT_W * 2 + ROAD
+const X0 = 520
 const TIERS = [
   { y: 40, rows: 8 },
   { y: 218, rows: 9 },
   { y: 415, rows: 8 },
   { y: 593, rows: 8 },
 ]
-// The divider is a thin full-width strip, so it needs columns from the left edge and a tier above the release
-const LAYOUTS = {
-  hero: { x0: 520, cols: 10, tiers: TIERS },
-  wide: { x0: -200, cols: 17, tiers: [...TIERS, { y: -138, rows: 8 }] },
-}
+const COLS = 10
 // Blocks left out for the park and the open space beside it
 const SKIP = new Set(['4-3', '5-3'])
 // Lots that are always shown available, so the pings land on them
@@ -26,40 +23,32 @@ const PINGED = [
 const isAvailable = (i, t, r, c) =>
   PINGED.some((p) => p.join() === [i, t, r, c].join()) || (i * 31 + t * 17 + r * 7 + c * 13) % 11 < 1
 
-function layBlocks({ x0, cols, tiers }) {
-  const blocks = []
-  for (let i = 0; i < cols; i++) {
-    // Nudge each column so block ends step like a real estate rather than a grid
-    const dy = Math.round(Math.sin(i * 0.9) * 10)
-    tiers.forEach((tier, t) => {
-      if (SKIP.has(`${i}-${t}`)) return
-      blocks.push({ i, t, x: x0 + i * PITCH, y: tier.y + dy, rows: tier.rows })
-    })
-  }
-  return blocks
+const blocks = []
+for (let i = 0; i < COLS; i++) {
+  // Nudge each column so block ends step like a real estate rather than a grid
+  const dy = Math.round(Math.sin(i * 0.9) * 10)
+  TIERS.forEach((tier, t) => {
+    if (SKIP.has(`${i}-${t}`)) return
+    blocks.push({ i, t, x: X0 + i * PITCH, y: tier.y + dy, rows: tier.rows })
+  })
 }
 
-const BLOCKS = { hero: layBlocks(LAYOUTS.hero), wide: layBlocks(LAYOUTS.wide) }
-
-const lotCentre = (blocks, [i, t, r, c]) => {
+const lotCentre = ([i, t, r, c]) => {
   const b = blocks.find((b) => b.i === i && b.t === t)
   return { cx: b.x + c * LOT_W + LOT_W / 2, cy: b.y + r * LOT_H + LOT_H / 2 }
 }
 
-export default function LandPlan({ className, fit, wide = false }) {
-  const { x0: X0, cols: COLS, tiers } = LAYOUTS[wide ? 'wide' : 'hero']
-  const blocks = BLOCKS[wide ? 'wide' : 'hero']
-  const roadTop = Math.min(...tiers.map((t) => t.y)) - ROAD
+export default function LandPlan({ className, fit }) {
   return (
     <svg className={className} viewBox="0 0 1400 700" preserveAspectRatio={fit} aria-hidden="true">
       <path className="lp-creek" d="M560 760c90-40 160 10 240-20s120-70 210-50 140 50 230 10 150-60 220-40" />
       <g transform="rotate(-14 980 350)">
         {/* Future development strip and the boulevard above the release */}
-        {!wide && <rect className="lp-open" x={X0 - 40} y="-120" width="1120" height="120" rx="20" />}
-        {!wide && <rect className="lp-road" x={X0 - 40} y="-4" width="1120" height="30" rx="15" />}
+        <rect className="lp-open" x={X0 - 40} y="-120" width="1120" height="120" rx="20" />
+        <rect className="lp-road" x={X0 - 40} y="-4" width="1120" height="30" rx="15" />
 
         {/* Street network: the gaps between blocks read as roads */}
-        <rect className="lp-road" x={X0 - ROAD} y={roadTop} width={COLS * PITCH + ROAD} height={774 - roadTop} rx="28" />
+        <rect className="lp-road" x={X0 - ROAD} y="14" width={COLS * PITCH + ROAD} height="760" rx="28" />
 
         {blocks.map((b) => {
           const h = b.rows * LOT_H
@@ -87,7 +76,7 @@ export default function LandPlan({ className, fit, wide = false }) {
         <rect className="lp-water" x={X0 + 4 * PITCH + 120} y="660" width="44" height="22" rx="8" />
 
         {PINGED.map((p) => {
-          const { cx, cy } = lotCentre(blocks, p)
+          const { cx, cy } = lotCentre(p)
           return <circle key={p.join()} className="b-ping" cx={cx} cy={cy} r="5" />
         })}
       </g>

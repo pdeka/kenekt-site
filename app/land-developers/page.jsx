@@ -577,10 +577,6 @@ export default function LandDevelopersPage() {
           </div>
         </section>
 
-        <div className="b-map-divider">
-          <LandPlan className="b-map lp-map" fit="xMidYMid slice" wide />
-        </div>
-
         <section className="land-market">
           <div className="shell">
             <div className="plans-head">
