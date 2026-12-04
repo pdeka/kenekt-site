@@ -45,7 +45,12 @@
 .lp-park { fill: rgba(120, 176, 68, .2); }
 .lp-creek { fill: none; stroke: rgba(170, 215, 235, .3); stroke-width: 4; stroke-linecap: round; }
 
+/* Once the hero stacks, the plan slides under the headline, so the park marker would sit behind the text */
 .lp-marker {
+  @media (max-width: 960px) {
+    display: none;
+  }
+
   circle { fill: rgba(120, 176, 68, .55); stroke: rgba(255, 255, 255, .55); stroke-width: 2; }
   .lp-marker-tree { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; }
   path { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; stroke-linecap: round; }

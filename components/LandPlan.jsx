@@ -7,14 +7,15 @@ const v = (x, y0, y1, w, opts) => ({ a: [x, y0], b: [x, y1], d: [x + w, y0], c: 
 const h = (x0, y0, x1, y1, depth, opts) => ({ a: [x0, y0], b: [x1, y1], d: [x0, y0 + depth], c: [x1, y1 + depth], ...opts })
 
 const blocks = [
+  // Top blocks start above the viewBox so the plan bleeds off the hero's top edge like a crop of a larger estate
   // West: blocks bowing round the parkway, then rows stepping down to the boulevard
-  ...[0, 1, 2, 3].map((i) => v(300 + i * 62, 48, 236 + i * 10, 48, { bend: 14 })),
+  ...[0, 1, 2, 3].map((i) => v(300 + i * 62, -30, 236 + i * 10, 48, { bend: 14 })),
   ...[0, 1, 2, 3].map((i) => h(300, 292 + i * 62, 545, 270 + i * 62, 46)),
 
   // Centre: long blocks either side of the cross street, one column given to a park strip
-  ...[0, 2, 3, 4, 5].map((j) => v(560 + j * 64, 48, 228, 50)),
+  ...[0, 2, 3, 4, 5].map((j) => v(560 + j * 64, -30, 228, 50)),
   ...[0, 1, 2, 3, 4, 5].map((j) => v(560 + j * 64, 246, 556, 50, { sold: j === 3 || j === 4 })),
-  ...[0, 1, 2, 3].map((r) => h(944, 48 + r * 46, 1030, 48 + r * 46, 34)),
+  ...[-1, 0, 1, 2, 3].map((r) => h(944, 48 + r * 46, 1030, 48 + r * 46, 34)),
   v(944, 246, 556, 86, { sold: true }),
 
   // South of the boulevard
@@ -88,9 +89,9 @@ function streetTrees(block, seed) {
 }
 
 /** One street tree seen from above: a shadow, a lobed crown and a lit edge, drawn at the origin */
-function TreeSymbol() {
+function TreeSymbol({ id }) {
   return (
-    <symbol id="lp-tree" overflow="visible">
+    <symbol id={id} overflow="visible">
       <circle className="lp-tree-shadow" cx="1.6" cy="1.8" r="5.2" />
       <circle className="lp-tree-crown" cx="-1.6" cy="0.8" r="3.4" />
       <circle className="lp-tree-crown" cx="1.8" cy="0.6" r="3.2" />
@@ -100,7 +101,8 @@ function TreeSymbol() {
   )
 }
 
-function Block({ block, seed }) {
+/** `turn` undoes a rotated parent on the trees, so every shadow falls the same way across the plan */
+function Block({ block, seed, tree, turn = 0 }) {
   const { outline, lines } = shape(block)
   return (
     <g className={block.sold ? 'lp-sold' : undefined}>
@@ -108,7 +110,7 @@ function Block({ block, seed }) {
       <path className="lp-block" d={outline} />
       <path className="lp-lines" d={lines} />
       {streetTrees(block, seed).map(({ x, y, size }, i) => (
-        <use key={i} href="#lp-tree" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${size})`} />
+        <use key={i} href={`#${tree}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${size})`} />
       ))}
     </g>
   )
@@ -128,29 +130,32 @@ function TreeMarker({ x, y }) {
 }
 
 // Pings sit on lots clear of the headline: two in the centre, one east of the creek
-const pings = [lotCentre(blocks[12], 0, 4), lotCentre(blocks[20], 1, 2)]
+const pings = [lotCentre(blocks[12], 0, 10), lotCentre(blocks[21], 1, 2)]
 const eastPings = [lotCentre(eastBlocks[4], 0, 5)]
 
-export default function LandPlan({ className, fit }) {
+const EAST_TURN = 24
+
+/** `id` must be unique on the page; it prefixes the tree symbol and the east clip */
+export default function LandPlan({ id, className, fit }) {
+  const tree = `${id}-tree`
   return (
     <svg className={className} viewBox="0 0 1400 700" preserveAspectRatio={fit} aria-hidden="true">
       <defs>
-        <TreeSymbol />
-        <clipPath id="lp-east">
-          <path d="M1162 40H1400V700H1250L1236 560 1172 470Z" />
+        <TreeSymbol id={tree} />
+        <clipPath id={`${id}-east`}>
+          <path d="M1162 -40H1400V700H1250L1236 560 1172 470Z" />
         </clipPath>
       </defs>
 
-      {/* Open space: the reserve along the top, the park strip and the creek corridor */}
-      <rect className="lp-park" x="280" y="-40" width="1140" height="62" rx="20" />
-      <rect className="lp-park" x="624" y="48" width="50" height="180" rx="6" />
-      <path className="lp-park" d="M1046 44H1150C1140 200 1170 380 1215 470L1150 520C1110 470 1060 430 1046 380Z" />
-      <path className="lp-creek" d="M1078 44C1058 120 1108 170 1090 240S1120 360 1160 420 1200 520 1230 620" />
+      {/* Open space: the park strip and the creek corridor */}
+      <rect className="lp-park" x="624" y="-30" width="50" height="258" rx="6" />
+      <path className="lp-park" d="M1046 -40H1150C1140 200 1170 380 1215 470L1150 520C1110 470 1060 430 1046 380Z" />
+      <path className="lp-creek" d="M1074 -40C1090 40 1058 120 1090 240S1120 360 1160 420 1200 520 1230 620" />
 
-      {blocks.map((b, i) => <Block key={i} block={b} seed={i} />)}
-      <g clipPath="url(#lp-east)">
-        <g transform="rotate(24 1270 300)">
-          {eastBlocks.map((b, i) => <Block key={i} block={b} seed={i} />)}
+      {blocks.map((b, i) => <Block key={i} block={b} seed={i} tree={tree} />)}
+      <g clipPath={`url(#${id}-east)`}>
+        <g transform={`rotate(${EAST_TURN} 1270 300)`}>
+          {eastBlocks.map((b, i) => <Block key={i} block={b} seed={i} tree={tree} turn={-EAST_TURN} />)}
           {eastPings.map(([cx, cy]) => <circle key={cx} className="b-ping" cx={cx} cy={cy} r="5" />)}
         </g>
       </g>
