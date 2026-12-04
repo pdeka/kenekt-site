@@ -14,6 +14,30 @@
   }
 }
 
+/* Hero in estate green rather than the builders purple; the workspace card below keeps its own colours */
+.concept-land .b-hero {
+  background: radial-gradient(80% 110% at 100% 0%, rgba(120, 176, 68, .8), transparent 62%), radial-gradient(55% 80% at 0% 100%, rgba(255, 189, 63, .14), transparent 70%), #131b0e;
+
+  &::after {
+    background: linear-gradient(90deg, rgba(19, 27, 14, .92) 15%, rgba(19, 27, 14, 0) 65%);
+
+    @media (max-width: 960px) {
+      background: linear-gradient(180deg, rgba(19, 27, 14, .8) 30%, rgba(19, 27, 14, .25));
+    }
+  }
+}
+
+/* Subdivision plan behind the hero: lot blocks, streets, open space and the available lots in orange */
+.lp-map { stroke: none; }
+.lp-road { fill: rgba(255, 255, 255, .07); }
+.lp-block { fill: rgba(126, 186, 98, .16); }
+.lp-lines { fill: none; stroke: rgba(10, 22, 13, .55); stroke-width: 1.5; }
+.lp-lot { fill: var(--orange); opacity: .55; }
+.lp-open { fill: rgba(126, 186, 98, .1); }
+.lp-field { fill: rgba(150, 210, 110, .28); }
+.lp-water { fill: rgba(92, 170, 220, .35); }
+.lp-creek { fill: none; stroke: rgba(92, 170, 220, .3); stroke-width: 6; stroke-linecap: round; }
+
 /* Marker-style highlight behind the competitive edge heading; clone keeps the padding on every wrapped line */
 .concept-land .concept-note h2 mark {
   padding: 0 .18em;
