@@ -2,8 +2,7 @@ import Link from 'next/link'
 import IconSprite from '@/components/IconSprite'
 import Footer from '@/components/Footer'
 import MobileMenu from '@/components/MobileMenu'
-import EstateMap from '@/components/EstateMap'
-import MapBand from '@/components/MapBand'
+import LandPlan from '@/components/LandPlan'
 import { SITE_URL } from '../site'
 
 const ENQUIRY = 'mailto:land@kenekt.com.au?subject=Land%20sales%20enquiry'
@@ -214,7 +213,7 @@ export default function LandDevelopersPage() {
 
         <section className="b-intro shell">
           <div className="b-hero">
-            <EstateMap id="land-road" className="b-map" fit="xMaxYMin slice" />
+            <LandPlan className="b-map lp-map" fit="xMaxYMin slice" />
 
             <div className="b-hero-grid">
               <div className="b-hero-copy">
@@ -577,10 +576,6 @@ export default function LandDevelopersPage() {
             </ul>
           </div>
         </section>
-
-        <div className="b-map-divider">
-          <MapBand id="land-band" />
-        </div>
 
         <section className="land-market">
           <div className="shell">
