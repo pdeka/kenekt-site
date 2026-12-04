@@ -27,9 +27,14 @@
   }
 }
 
-/* Subdivision plan behind the hero: lot blocks, streets, open space and the available lots in orange */
+/* Map divider in the same green, carrying the subdivision plan through from the hero */
+.concept-land .b-map-divider {
+  background: radial-gradient(60% 140% at 100% 0%, rgba(120, 176, 68, .8), transparent 62%), radial-gradient(45% 120% at 0% 100%, rgba(255, 189, 63, .14), transparent 70%), #131b0e;
+}
+
+/* Subdivision plan behind the hero and divider: lot blocks, streets, open space and the available lots in orange */
 .lp-map { stroke: none; }
-.lp-road { fill: rgba(255, 255, 255, .07); }
+.lp-road { fill: none; }
 .lp-block { fill: rgba(126, 186, 98, .16); }
 .lp-lines { fill: none; stroke: rgba(10, 22, 13, .55); stroke-width: 1.5; }
 .lp-lot { fill: var(--orange); opacity: .55; }
@@ -188,7 +193,7 @@
   padding: clamp(22px, 2.4vw, 28px);
   border-radius: 20px;
   color: #fff;
-  background: radial-gradient(70% 140% at 100% 0%, rgba(107, 67, 200, .8), transparent 62%), #1a1230;
+  background: radial-gradient(70% 140% at 100% 0%, rgba(120, 176, 68, .8), transparent 62%), #131b0e;
 
   p {
     max-width: 520px;

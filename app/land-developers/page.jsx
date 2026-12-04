@@ -3,7 +3,6 @@ import IconSprite from '@/components/IconSprite'
 import Footer from '@/components/Footer'
 import MobileMenu from '@/components/MobileMenu'
 import LandPlan from '@/components/LandPlan'
-import MapBand from '@/components/MapBand'
 import { SITE_URL } from '../site'
 
 const ENQUIRY = 'mailto:land@kenekt.com.au?subject=Land%20sales%20enquiry'
@@ -579,7 +578,7 @@ export default function LandDevelopersPage() {
         </section>
 
         <div className="b-map-divider">
-          <MapBand id="land-band" />
+          <LandPlan className="b-map lp-map" fit="xMidYMid slice" wide />
         </div>
 
         <section className="land-market">
