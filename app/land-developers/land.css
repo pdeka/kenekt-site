@@ -332,3 +332,16 @@
     }
   }
 }
+
+/* Workspace buttons in the brand grey rather than purple; text in the brand near-black for contrast */
+.concept-land .db-tabs a.is-active,
+.concept-land .db-btn-primary {
+  border-color: #e6e6e6;
+  background: #e6e6e6;
+  color: #1f1f1f;
+}
+
+.concept-land .db-btn-primary:hover {
+  border-color: #d6d6d6;
+  background: #d6d6d6;
+}
