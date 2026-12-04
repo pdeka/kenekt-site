@@ -213,7 +213,7 @@ export default function LandDevelopersPage() {
 
         <section className="b-intro shell">
           <div className="b-hero">
-            <LandPlan className="b-map lp-map" fit="xMaxYMin slice" />
+            <LandPlan id="land-plan" className="b-map lp-map" fit="xMaxYMin slice" />
 
             <div className="b-hero-grid">
               <div className="b-hero-copy">

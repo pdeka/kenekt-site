@@ -18,25 +18,43 @@
 .concept-land .b-hero {
   background: radial-gradient(80% 110% at 100% 0%, rgba(120, 176, 68, .8), transparent 62%), radial-gradient(55% 80% at 0% 100%, rgba(255, 189, 63, .14), transparent 70%), #131b0e;
 
+  /* A second wash behind the stats, so their labels don't sit straight on the peach lots */
   &::after {
-    background: linear-gradient(90deg, rgba(19, 27, 14, .92) 15%, rgba(19, 27, 14, 0) 65%);
+    background: radial-gradient(42% 48% at 86% 70%, rgba(19, 27, 14, .82), transparent), linear-gradient(90deg, rgba(19, 27, 14, .92) 15%, rgba(19, 27, 14, 0) 65%);
 
     @media (max-width: 960px) {
-      background: linear-gradient(180deg, rgba(19, 27, 14, .8) 30%, rgba(19, 27, 14, .25));
+      background: linear-gradient(180deg, rgba(19, 27, 14, .8) 30%, rgba(19, 27, 14, .6));
     }
   }
 }
 
-/* Subdivision plan behind the hero: lot blocks, streets, open space and the available lots in orange */
+.concept-land .b-stats span {
+  font-weight: 500;
+  color: rgba(255, 255, 255, .88);
+}
+
+/* Estate masterplan behind the hero, in the sales-plan style: peach lots, grey sold stages, tree-lined verges and parks */
 .lp-map { stroke: none; }
-.lp-road { fill: none; }
-.lp-block { fill: rgba(126, 186, 98, .16); }
-.lp-lines { fill: none; stroke: rgba(10, 22, 13, .55); stroke-width: 1.5; }
-.lp-lot { fill: var(--orange); opacity: .55; }
-.lp-open { fill: rgba(126, 186, 98, .1); }
-.lp-field { fill: rgba(150, 210, 110, .28); }
-.lp-water { fill: rgba(92, 170, 220, .35); }
-.lp-creek { fill: none; stroke: rgba(92, 170, 220, .3); stroke-width: 6; stroke-linecap: round; }
+.lp-verge { fill: none; stroke: rgba(120, 176, 68, .4); stroke-width: 8; stroke-linejoin: round; }
+.lp-block { fill: rgba(250, 188, 156, .45); }
+.lp-sold .lp-block { fill: rgba(206, 212, 202, .2); }
+.lp-lines { fill: none; stroke: rgba(19, 27, 14, .45); stroke-width: 1; }
+.lp-tree-shadow { fill: rgba(8, 14, 6, .45); }
+.lp-tree-crown { fill: #5e9a3c; stroke: #3f6f27; stroke-width: .6; }
+.lp-tree-light { fill: #9ccf6a; opacity: .8; }
+.lp-park { fill: rgba(120, 176, 68, .2); }
+.lp-creek { fill: none; stroke: rgba(170, 215, 235, .3); stroke-width: 4; stroke-linecap: round; }
+
+/* Once the hero stacks, the plan slides under the headline, so the park marker would sit behind the text */
+.lp-marker {
+  @media (max-width: 960px) {
+    display: none;
+  }
+
+  circle { fill: rgba(120, 176, 68, .55); stroke: rgba(255, 255, 255, .55); stroke-width: 2; }
+  .lp-marker-tree { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; }
+  path { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; stroke-linecap: round; }
+}
 
 /* Marker-style highlight behind the competitive edge heading; clone keeps the padding on every wrapped line */
 .concept-land .concept-note h2 mark {
@@ -313,4 +331,17 @@
       justify-self: start;
     }
   }
+}
+
+/* Workspace buttons in the brand grey rather than purple; text in the brand near-black for contrast */
+.concept-land .db-tabs a.is-active,
+.concept-land .db-btn-primary {
+  border-color: #e6e6e6;
+  background: #e6e6e6;
+  color: #1f1f1f;
+}
+
+.concept-land .db-btn-primary:hover {
+  border-color: #d6d6d6;
+  background: #d6d6d6;
 }
