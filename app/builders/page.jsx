@@ -3,6 +3,7 @@ import IconSprite from '@/components/IconSprite'
 import Footer from '@/components/Footer'
 import EstateMap from '@/components/EstateMap'
 import MobileMenu from '@/components/MobileMenu'
+import WebinarBand from '@/components/WebinarBand'
 
 const packages = [
   {
@@ -461,6 +462,8 @@ export default function BuildersPage() {
             </div>
           </div>
         </section>
+
+        <WebinarBand />
 
         <section className="signal-proof shell">
           <p>Sell wholesale H&L through your own branded portal, with Kenekt’s team behind it.</p>
