@@ -7,8 +7,8 @@ summary: What our 2026 Capability Statement shows about where house and land
 author: ""
 image: /assets/insights/kenekt-capability-statement-2026.png
 button:
-  label: Read the full Capability Statement
-  link: https://portal.kenekt.com.au/d/BAh7BjoGZEkiD0FELTU4NDQyMzYGOgZFVA%3D%3D--fe42a2d8b08be40c34881e261dad716dece69a3f
+  label: ""
+  link: ""
 ---
 ## What our 2026 Capability Statement shows about where house and land demand is, and what it means for builders
 
