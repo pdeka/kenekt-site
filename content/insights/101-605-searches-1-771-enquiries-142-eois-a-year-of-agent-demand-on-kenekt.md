@@ -6,7 +6,7 @@ date: 2026-12-11
 summary: What our 2026 Capability Statement shows about where house and land
   demand is, and what it means for builders.
 author: ""
-image: /assets/insights/kenekt-capability-statement-2026.png
+image: /assets/insights/kenekt-house-and-land-insights.jpg
 button:
   label: ""
   link: ""
