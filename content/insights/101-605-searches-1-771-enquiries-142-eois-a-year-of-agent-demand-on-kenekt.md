@@ -3,8 +3,8 @@ draft: false
 title: "101,605 searches, 1,771 enquiries, 1755 EPacks: A Year of Agent Demand
   on Kenekt"
 date: 2026-12-11
-summary: What our 2026 Capability Statement shows about where house and land
-  demand is, and what it means for builders.
+summary: "What our 2026 Capability Statement shows about where house and land
+  demand is, and what it means for builders. "
 author: ""
 image: /assets/insights/kenekt-house-and-land-insights.jpg
 button:
