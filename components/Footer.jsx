@@ -93,7 +93,6 @@ export default function Footer() {
 
       <nav className="site-footer-col" aria-label="Legal">
         <span>Legal</span>
-        <a href="https://portal.kenekt.com.au/docs/kenekt_referral_agreement_03_2025.pdf" target="_blank" rel="noopener">Marketing Terms</a>
         <a href="https://portal.kenekt.com.au/policies/privacy" target="_blank" rel="noopener">Privacy</a>
         <a href="https://portal.kenekt.com.au/policies/terms" target="_blank" rel="noopener">Terms of Use</a>
       </nav>
